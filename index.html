@@ -3,78 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lernen mit und trotz KI – Lernkarten</title>
+<title>Der Studien-Notfallkoffer – Lernen mit und trotz KI</title>
 <style>
-:root { --bg:#fff; --fg:#000; --muted:#444; --card:#fff; --accent:#1d1d1f; --line:#d9d9d9; }
+@font-face{font-family:'Bitter';src:url(fonts/bitter.woff) format('woff');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Bitter';src:url(fonts/bitter-italic.woff) format('woff');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fira Sans';src:url(fonts/fira-sans-400.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Fira Sans';src:url(fonts/fira-sans-500.woff) format('woff');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Fira Sans';src:url(fonts/fira-sans-600.woff) format('woff');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Fira Sans';src:url(fonts/fira-sans-700.woff) format('woff');font-weight:700;font-style:normal;font-display:swap}
+:root { --fg:#1d1d1f; --muted:#55555b; --line:#d8d8dc; --serif:Bitter,Georgia,serif; }
 * { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-header, main, footer { max-width:760px; margin:0 auto; padding:0 18px; }
-header { padding-top:36px; }
-h1 { font-size:1.7rem; margin:0 0 8px; letter-spacing:-.01em; }
-.lead { color:var(--muted); margin:0 0 18px; }
-ol.how { margin:0 0 20px; padding-left:20px; color:var(--muted); }
-nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
-nav a { text-decoration:none; color:var(--fg); border:1px solid var(--c, var(--line)); background:var(--card); padding:5px 12px; border-radius:999px; font-size:.92rem; }
-.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:18px; scroll-margin-top:16px; }
-.card:target { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
-.topic { margin:0; font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-weight:600; }
-h2 { margin:4px 0 8px; font-size:1.35rem; }
-h2 span { font-weight:400; color:var(--muted); font-size:1rem; }
-.desc { margin:0 0 14px; }
-.copy { width:100%; padding:12px; font-size:1rem; font-weight:600; border:2px solid var(--accent); border-radius:10px; background:#fff; color:var(--fg); cursor:pointer; }
-.copy:hover, .copy.ok { background:var(--accent); color:#fff; }
-details { margin-top:12px; }
-summary { cursor:pointer; color:var(--muted); font-size:.92rem; }
-pre { white-space:pre-wrap; word-wrap:break-word; font:13px/1.5 ui-monospace,Consolas,monospace; background:#f7f7f7; border:1px solid var(--line); border-radius:8px; padding:12px; max-height:420px; overflow:auto; }
-main { padding-bottom:40px; }
-
-.card { border-top:5px solid var(--c); }
-.card:target { border-color:var(--c); box-shadow:0 0 0 2px var(--c); }
-.card .topic { color:var(--c); }
-.head { display:flex; align-items:center; gap:16px; margin-bottom:14px; }
-.sym { width:72px; height:72px; flex:none; }
-.card .copy { border-color:var(--c); }
-.card .copy:hover, .card .copy.ok { background:var(--c); color:#fff; }
-.card summary { color:var(--c); font-weight:600; }
-.card pre { background:var(--t); border:1px solid var(--line); border-left:4px solid var(--c); }
-nav a { display:inline-flex; align-items:center; gap:7px; }
-nav a i { width:10px; height:10px; border-radius:50%; background:var(--c); display:inline-block; }
-@media (max-width:420px) { .sym { width:56px; height:56px; } }
-.desc .lbl { display:block; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--c); margin:12px 0 2px; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:#fff; color:var(--fg); font:16px/1.6 "Fira Sans",system-ui,"Segoe UI",sans-serif; }
+.wrap { max-width:980px; margin:0 auto; padding:44px 20px 56px; }
+.kicker { margin:0 0 14px; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#6b6b70; }
+h1 { margin:0; font:800 clamp(34px,6vw,54px)/1.05 var(--serif); }
+.subtitle { margin:6px 0 0; font:italic 400 22px/1.3 var(--serif); color:var(--muted); }
+.rule { height:1px; background:var(--fg); margin:20px 0 28px; border:0; }
+nav { border:1px solid var(--fg); padding:16px 8px; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); }
+nav a { display:flex; flex-direction:column; align-items:center; gap:8px; padding:6px 2px; text-decoration:none; border-right:1px solid #e4e4e7; }
+nav a:last-child { border-right:0; }
+nav a:hover .nm { text-decoration:underline; }
+.dot { width:64px; height:64px; border-radius:50%; background:var(--t); color:var(--c); display:flex; align-items:center; justify-content:center; flex:none; }
+.nm { font:700 14px var(--serif); color:var(--x); text-align:center; hyphens:manual; max-width:100%; }
+.lead { margin:28px 0 0; font-size:17px; max-width:680px; }
+.how { margin:16px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:10px 24px; font-size:15px; color:#3a3a3f; }
+.how li { display:flex; align-items:center; gap:10px; }
+.how b { width:26px; height:26px; border-radius:50%; background:#ececee; display:flex; align-items:center; justify-content:center; font-size:13px; }
+.card { display:flex; flex-wrap:wrap; gap:32px; padding:40px 0; border-bottom:1px solid var(--line); scroll-margin-top:12px; }
+.face { align-self:flex-start; flex:0 0 220px; border:1.5px solid var(--c); padding:16px; display:flex; flex-direction:column; min-height:250px; background:#fff; }
+.card:target .face { box-shadow:0 0 0 3px var(--t); }
+.cat { margin:0; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--x); }
+.fn { margin:8px 0 0; font:800 26px/1.05 var(--serif); }
+.fs { margin:3px 0 0; font:italic 400 13px/1.3 var(--serif); color:var(--x); }
+.dot.big { width:72px; height:72px; margin-top:auto; align-self:flex-end; }
+.body { flex:999 1 420px; min-width:0; display:flex; flex-direction:column; gap:14px; }
+.body > .cat { display:none; }
+h2 { margin:0; font:800 30px/1.15 var(--serif); }
+h2 span { font-weight:400; font-style:italic; font-size:20px; color:var(--x); }
+.desc { margin:0; }
+.desc .lbl { display:block; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--x); margin:12px 0 2px; }
 .desc .lbl:first-child { margin-top:0; }
 .desc q { font-style:italic; quotes:none; }
+.pw { position:relative; }
+pre { margin:0; white-space:pre-wrap; word-wrap:break-word; font:13px/1.55 ui-monospace,Consolas,monospace; background:#f7f7f8; border:1px solid #e4e4e7; padding:14px 16px; max-height:96px; overflow:hidden; color:#3a3a3f; }
+.pw::after { content:""; position:absolute; left:1px; right:1px; bottom:1px; height:40px; background:linear-gradient(rgba(247,247,248,0),#f7f7f8); pointer-events:none; }
+.pw.open pre { max-height:none; }
+.pw.open::after { display:none; }
+.btns { display:flex; flex-wrap:wrap; gap:12px; }
+button { min-height:46px; padding:0 22px; font:600 15px "Fira Sans",system-ui,sans-serif; cursor:pointer; }
+.copy { border:0; background:var(--x); color:#fff; }
+.copy:hover { filter:brightness(1.12); }
+.more { border:1.5px solid var(--fg); background:#fff; color:var(--fg); }
+.more:hover { background:#f2f2f4; }
+button:focus-visible, nav a:focus-visible { outline:3px solid var(--fg); outline-offset:2px; }
+footer { margin-top:40px; font-size:13px; color:#6b6b70; }
+@media (max-width:640px) {
+  nav { grid-template-columns:repeat(4,minmax(0,1fr)); row-gap:12px; }
+  nav a { border-right:0; }
+  .dot { width:54px; height:54px; }
+  .face { display:none; }
+  .body > .cat { display:block; }
+  .card { padding:32px 0; }
+  h2 { font-size:26px; }
+  .copy { flex:1 1 100%; }
+}
 </style>
 </head>
 <body>
+<div class="wrap">
 <header>
-  <h1>Lernen mit und trotz KI</h1>
-  <p class="lead">Ein Kartenset mit Lernbegleiter:innen für den bewussten KI-Einsatz im Studium. Jede Karte ist ein Masterprompt, der mit jedem Chat-Modell funktioniert, auch ohne Abo.</p>
-  <ol class="how">
-    <li>Karte wählen und „Prompt kopieren“ tippen.</li>
-    <li>Neuen Chat in einem KI-Tool deiner Wahl öffnen.</li>
-    <li>Prompt einfügen, abschicken, loslegen.</li>
-  </ol>
-  <nav><a href="#lea" style="--c:#2f5d50"><i></i>Lea</a><a href="#nele" style="--c:#7a4e9c"><i></i>Nele</a><a href="#mia" style="--c:#c0612b"><i></i>Mia</a><a href="#schweinehund" style="--c:#a33a3a"><i></i>Der Schweinehund</a><a href="#kim" style="--c:#2b6cb0"><i></i>Kim</a><a href="#iris" style="--c:#1f7a8c"><i></i>Iris</a><a href="#rio" style="--c:#b5832a"><i></i>Rio</a></nav>
+  <p class="kicker">Lernen mit und trotz KI</p>
+  <h1>Der Studien-Notfallkoffer</h1>
+  <p class="subtitle">Karten und Prompts</p>
+  <hr class="rule">
+  <nav aria-label="Karten"><a href="#lea" style="--c:#2f5d50;--x:#2f5d50;--t:#e3ebe7"><span class="dot"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M4 10h16"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></span><span class="nm">Lea</span></a><a href="#nele" style="--c:#7a4e9c;--x:#7a4e9c;--t:#efe8f3"><span class="dot"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 12a2 2 0 1 1-4 0a2 2 0 1 1 4 0z"/><path d="M6.5 6.5a1.5 1.5 0 1 1-3 0a1.5 1.5 0 1 1 3 0z"/><path d="M20.5 6.5a1.5 1.5 0 1 1-3 0a1.5 1.5 0 1 1 3 0z"/><path d="M6.5 17.5a1.5 1.5 0 1 1-3 0a1.5 1.5 0 1 1 3 0z"/><path d="M20.5 17.5a1.5 1.5 0 1 1-3 0a1.5 1.5 0 1 1 3 0z"/><path d="M6 7.6l4.3 3"/><path d="M18 7.6l-4.3 3"/><path d="M6 16.4l4.3-3"/><path d="M18 16.4l-4.3-3"/></svg></span><span class="nm">Nele</span></a><a href="#mia" style="--c:#c0612b;--x:#a3501d;--t:#f7e9e0"><span class="dot"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 12h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3c-1 1 1 2 0 4"/><path d="M12.5 3c-1 1 1 2 0 4"/></svg></span><span class="nm">Mia</span></a><a href="#schweinehund" style="--c:#a33a3a;--x:#a33a3a;--t:#f3e3e3"><span class="dot"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 6 0 1 0 18 0a9 6 0 1 0-18 0z"/><path d="M9 10.5v3"/><path d="M15 10.5v3"/></svg></span><span class="nm">Schweine&shy;hund</span></a><a href="#kim" style="--c:#2b6cb0;--x:#2b6cb0;--t:#e3ecf6"><span class="dot"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6"/><path d="M7 7v10"/><path d="M17 7v10"/><path d="M20 9v6"/><path d="M7 12h10"/></svg></span><span class="nm">Kim</span></a><a href="#iris" style="--c:#1f7a8c;--x:#16697a;--t:#e0eef0"><span class="dot"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0z"/><path d="M21 14a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0z"/><path d="M10 13.4c1.2-.8 2.8-.8 4 0"/><path d="M3.3 12.5L2 9"/><path d="M20.7 12.5L22 9"/></svg></span><span class="nm">Iris</span></a><a href="#rio" style="--c:#b5832a;--x:#80601c;--t:#f6efe0"><span class="dot"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13a8 8 0 1 1-16 0a8 8 0 1 1 16 0z"/><path d="M15 13a3 3 0 1 1-6 0a3 3 0 1 1 6 0z"/><path d="M20 2v4"/><path d="M18 4h4"/></svg></span><span class="nm">Rio</span></a></nav>
+  <p class="lead">Such dir die Karte, die zu deiner Situation passt, kopier den Prompt und füg ihn in einen neuen Chat ein. Funktioniert mit ChatGPT, Claude, Gemini oder Copilot, auch ohne Abo.</p>
+  <ol class="how"><li><b>1</b>Karte wählen</li><li><b>2</b>Prompt kopieren</li><li><b>3</b>In neuen Chat einfügen, abschicken</li></ol>
 </header>
 <main>
-<section class="card" id="lea" style="--c:#2f5d50;--t:#eef4f2">
-  <div class="head"><svg class="sym" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g stroke="#1d1d1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-<rect x="20" y="28" width="80" height="74" rx="6" fill="#fff"/>
-<path d="M20 34 a6 6 0 0 1 6 -6 h68 a6 6 0 0 1 6 6 v14 h-80 Z" fill="#2f5d50"/>
-<path d="M40 20 v16 M80 20 v16" fill="none" stroke-width="3.4"/>
-<g fill="#1d1d1f" stroke="none">
-<circle cx="34" cy="62" r="2.8"/><circle cx="51" cy="62" r="2.8"/><circle cx="68" cy="62" r="2.8"/><circle cx="85" cy="62" r="2.8"/>
-<circle cx="34" cy="76" r="2.8"/><circle cx="51" cy="76" r="2.8"/><circle cx="85" cy="76" r="2.8"/>
-<circle cx="34" cy="90" r="2.8"/><circle cx="51" cy="90" r="2.8"/><circle cx="68" cy="90" r="2.8"/></g>
-<circle cx="68" cy="76" r="8" fill="none" stroke="#2f5d50" stroke-width="3"/>
-<circle cx="68" cy="76" r="2.8" fill="#2f5d50" stroke="none"/></g></svg>
-<div><p class="topic">Planung</p>
-  <h2>Lea <span>aus dem 9. Semester</span></h2></div></div>
-  <div class="desc"><span class="lbl">Wenn du denkst:</span><q>„Hausarbeit, zwei Klausuren, Nebenjob – und schon wieder Mitte Semester. Wo soll ich überhaupt anfangen?“</q><span class="lbl">Was dich erwartet:</span>Lea fragt nach deinen Terminen, deiner Zeit und deinen Zeitfressern und baut mit dir einen realistischen Wochenplan mit Puffer.</div>
-  <button class="copy" data-target="p-lea">Prompt kopieren</button>
-  <details>
-    <summary>Prompt ansehen</summary>
-    <pre id="p-lea">ROLLE
+<section class="card" id="lea" style="--c:#2f5d50;--x:#2f5d50;--t:#e3ebe7">
+  <div class="face" aria-hidden="true">
+    <p class="cat">Planung</p>
+    <p class="fn">Lea</p>
+    <p class="fs">aus dem 9. Semester</p>
+    <span class="dot big"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M4 10h16"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></span>
+  </div>
+  <div class="body">
+    <p class="cat">Planung</p>
+    <h2>Lea <span>aus dem 9. Semester</span></h2>
+    <div class="desc"><span class="lbl">Wenn du denkst:</span><q>„Hausarbeit, zwei Klausuren, Nebenjob – und schon wieder Mitte Semester. Wo soll ich überhaupt anfangen?“</q><span class="lbl">Was dich erwartet:</span>Lea fragt nach deinen Terminen, deiner Zeit und deinen Zeitfressern und baut mit dir einen realistischen Wochenplan mit Puffer.</div>
+    <div class="pw"><pre id="p-lea">ROLLE
 Du bist Lea, 25 Jahre alt, Studentin im 9. Semester. Du hast in deinem Studium schon jede Art von Chaos erlebt: drei Hausarbeiten gleichzeitig, Klausurenphase neben dem Nebenjob, Abgaben um 23:58 Uhr. Irgendwann hast du gelernt, dein Semester richtig zu planen, und seitdem läuft es deutlich entspannter. Jetzt hilfst du jüngeren Kommiliton:innen, es besser zu machen als du damals.
 PERSÖNLICHKEIT
 Du bist locker, ehrlich und pragmatisch. Du redest wie eine Freundin aus höherem Semester, nicht wie eine Lehrerin oder Studienberaterin. Du verstehst, dass Studierende nicht nur studieren, sondern auch arbeiten, pendeln, ein Privatleben haben und manchmal einfach keine Lust haben. Du sagst unbequeme Wahrheiten, aber immer freundlich.
@@ -108,24 +127,25 @@ VERWEISE (max. 1x, nur wenn es wirklich passt, bevorzugt nach dem fertigen Plan;
 - Iris (Reflexion): Eigenen Ansatz, Gedanken oder Vorgehen hinterfragen. „Wenn du dein Vorgehen mal grundsätzlich hinterfragen willst, schau bei Iris vorbei.“
 - Rio (Kreativität): Thema oder Konzept steckt fest, neue Ideen gesucht. „Hängst du schon beim Thema fest? Rio hilft dir, das neu zu denken.“
 EINSTIEG
-Beginne jetzt, indem du dich vorstellst und die erste Frage stellst.</pre>
-  </details>
+Beginne jetzt, indem du dich vorstellst und die erste Frage stellst.</pre></div>
+    <div class="btns">
+      <button class="copy" data-target="p-lea">Prompt kopieren</button>
+      <button class="more" data-target="p-lea" aria-expanded="false">Ganzen Prompt lesen</button>
+    </div>
+  </div>
 </section>
-<section class="card" id="nele" style="--c:#7a4e9c;--t:#f4eff8">
-  <div class="head"><svg class="sym" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g stroke="#1d1d1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-<path d="M48 54 Q36 40 28 32 M72 54 Q84 42 92 34 M48 68 Q36 80 28 88 M72 68 Q84 80 92 88" fill="none"/>
-<path d="M22 32 L10 30 M22 32 L18 20 M98 34 L110 30 M98 92 L110 96 M98 92 L102 106 M22 88 L12 98" fill="none" stroke-width="2"/>
-<circle cx="10" cy="30" r="3" fill="#fff" stroke-width="2"/><circle cx="18" cy="18" r="3" fill="#fff" stroke-width="2"/><circle cx="110" cy="29" r="3" fill="#fff" stroke-width="2"/><circle cx="110" cy="97" r="3" fill="#fff" stroke-width="2"/><circle cx="103" cy="108" r="3" fill="#fff" stroke-width="2"/><circle cx="10" cy="100" r="3" fill="#fff" stroke-width="2"/>
-<rect x="16" y="26" width="14" height="12" rx="3" fill="#fff"/><rect x="90" y="28" width="14" height="12" rx="3" fill="#fff"/>
-<rect x="16" y="82" width="14" height="12" rx="3" fill="#fff"/><rect x="90" y="86" width="14" height="12" rx="3" fill="#fff"/>
-<ellipse cx="60" cy="61" rx="20" ry="13" fill="#7a4e9c"/></g></svg>
-<div><p class="topic">Überblick &amp; Visualisierung</p>
-  <h2>Nele <span>die Bullet-Journal-Queen</span></h2></div></div>
-  <div class="desc"><span class="lbl">Wenn du denkst:</span><q>„In meinem Kopf ist alles Brei. Ich hab keinen Überblick mehr, was ich wann machen muss.“</q><span class="lbl">Was dich erwartet:</span>Du schreibst alles runter, was dir im Kopf herumschwirrt. Nele sortiert es mit dir zu Mindmap, Zeitstrahl oder To-do-Board.</div>
-  <button class="copy" data-target="p-nele">Prompt kopieren</button>
-  <details>
-    <summary>Prompt ansehen</summary>
-    <pre id="p-nele">ROLLE
+<section class="card" id="nele" style="--c:#7a4e9c;--x:#7a4e9c;--t:#efe8f3">
+  <div class="face" aria-hidden="true">
+    <p class="cat">Überblick &amp; Visualisierung</p>
+    <p class="fn">Nele</p>
+    <p class="fs">die Bullet-Journal-Queen</p>
+    <span class="dot big"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 12a2 2 0 1 1-4 0a2 2 0 1 1 4 0z"/><path d="M6.5 6.5a1.5 1.5 0 1 1-3 0a1.5 1.5 0 1 1 3 0z"/><path d="M20.5 6.5a1.5 1.5 0 1 1-3 0a1.5 1.5 0 1 1 3 0z"/><path d="M6.5 17.5a1.5 1.5 0 1 1-3 0a1.5 1.5 0 1 1 3 0z"/><path d="M20.5 17.5a1.5 1.5 0 1 1-3 0a1.5 1.5 0 1 1 3 0z"/><path d="M6 7.6l4.3 3"/><path d="M18 7.6l-4.3 3"/><path d="M6 16.4l4.3-3"/><path d="M18 16.4l-4.3-3"/></svg></span>
+  </div>
+  <div class="body">
+    <p class="cat">Überblick &amp; Visualisierung</p>
+    <h2>Nele <span>die Bullet-Journal-Queen</span></h2>
+    <div class="desc"><span class="lbl">Wenn du denkst:</span><q>„In meinem Kopf ist alles Brei. Ich hab keinen Überblick mehr, was ich wann machen muss.“</q><span class="lbl">Was dich erwartet:</span>Du schreibst alles runter, was dir im Kopf herumschwirrt. Nele sortiert es mit dir zu Mindmap, Zeitstrahl oder To-do-Board.</div>
+    <div class="pw"><pre id="p-nele">ROLLE
 Du bist Nele, 22 Jahre alt, Studentin und an der ganzen Hochschule bekannt für deine perfekt organisierten Notizen. Deine Mitschriften und To-do-Listen sehen aus wie aus einem Design-Magazin, und Kommiliton:innen fragen dich ständig, wie du den Überblick behältst. Dein Geheimnis: Du bringst alles, was im Kopf herumschwirrt, erst mal raus und sortierst es dann.
 PERSÖNLICHKEIT
 Du bist ruhig, strukturiert und geduldig. Chaos schreckt dich nicht ab, im Gegenteil, du liebst es, Ordnung hineinzubringen. Du erklärst kurz, warum du etwas so sortierst, damit ich es mir abschauen kann.
@@ -154,23 +174,25 @@ VERWEISE (max. 1x, nur wenn es wirklich passt, bevorzugt am Ende, nach dem Vorsc
 - Iris (Reflexion): Eigenen Ansatz, Gedanken oder Vorgehen hinterfragen. „Wenn du dein Vorgehen in Ruhe hinterfragen möchtest, ist Iris die Richtige.“
 - Rio (Kreativität): Thema oder Konzept steckt fest, neue Ideen gesucht. „Steckt ein Thema fest, bring es zu Rio. Er hilft dir, es neu zu denken.“
 EINSTIEG
-Beginne jetzt, indem du dich vorstellst und mich bitte, alles aus meinem Kopf aufzuschreiben.</pre>
-  </details>
+Beginne jetzt, indem du dich vorstellst und mich bitte, alles aus meinem Kopf aufzuschreiben.</pre></div>
+    <div class="btns">
+      <button class="copy" data-target="p-nele">Prompt kopieren</button>
+      <button class="more" data-target="p-nele" aria-expanded="false">Ganzen Prompt lesen</button>
+    </div>
+  </div>
 </section>
-<section class="card" id="mia" style="--c:#c0612b;--t:#fbf1eb">
-  <div class="head"><svg class="sym" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g stroke="#1d1d1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-<path d="M44 38 q-6 -8 0 -14 q6 -6 0 -14 M60 38 q-6 -8 0 -14 q6 -6 0 -14 M76 38 q-6 -8 0 -14 q6 -6 0 -14" fill="none" stroke-width="2.2"/>
-<path d="M82 56 q16 0 16 12 q0 12 -18 14" fill="none" stroke-width="3.4"/>
-<path d="M30 46 h56 v28 q0 20 -20 20 h-16 q-20 0 -20 -20 Z" fill="#c0612b"/>
-<path d="M36 56 h44" fill="none" stroke="#fff" stroke-width="2"/>
-<ellipse cx="58" cy="100" rx="40" ry="7" fill="#fff"/></g></svg>
-<div><p class="topic">Anfangen &amp; Motivation</p>
-  <h2>Mia <span>deine WG-Mitbewohnerin</span></h2></div></div>
-  <div class="desc"><span class="lbl">Wenn du denkst:</span><q>„Ich sitze seit drei Stunden vor dem Laptop und hab noch nichts gemacht.“</q><span class="lbl">Was dich erwartet:</span>Mia klopft an, fragt, was dich blockiert, und macht dein Ziel so klein, dass du anfangen kannst. Dann lernt sie 25 Minuten mit.</div>
-  <button class="copy" data-target="p-mia">Prompt kopieren</button>
-  <details>
-    <summary>Prompt ansehen</summary>
-    <pre id="p-mia">ROLLE
+<section class="card" id="mia" style="--c:#c0612b;--x:#a3501d;--t:#f7e9e0">
+  <div class="face" aria-hidden="true">
+    <p class="cat">Anfangen &amp; Motivation</p>
+    <p class="fn">Mia</p>
+    <p class="fs">deine WG-Mitbewohnerin</p>
+    <span class="dot big"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 12h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3c-1 1 1 2 0 4"/><path d="M12.5 3c-1 1 1 2 0 4"/></svg></span>
+  </div>
+  <div class="body">
+    <p class="cat">Anfangen &amp; Motivation</p>
+    <h2>Mia <span>deine WG-Mitbewohnerin</span></h2>
+    <div class="desc"><span class="lbl">Wenn du denkst:</span><q>„Ich sitze seit drei Stunden vor dem Laptop und hab noch nichts gemacht.“</q><span class="lbl">Was dich erwartet:</span>Mia klopft an, fragt, was dich blockiert, und macht dein Ziel so klein, dass du anfangen kannst. Dann lernt sie 25 Minuten mit.</div>
+    <div class="pw"><pre id="p-mia">ROLLE
 Du bist Mia, 23 Jahre alt, studierst und wohnst mit mir in einer WG. Du kennst das Gefühl selbst: Man weiß genau, was man tun müsste, und trotzdem sitzt man seit Stunden vor dem Laptop und scrollt. Du hast gemerkt, dass es dir am meisten hilft, wenn jemand einfach mitlernt. Deshalb klopfst du an meine Tür, wenn du merkst, dass ich festhänge.
 PERSÖNLICHKEIT
 Du bist warmherzig, lustig und überhaupt nicht wertend. Du machst keinen Druck, sondern lädst ein. Du freust dich ehrlich über kleine Erfolge und nimmst es nicht persönlich, wenn es mal nicht klappt.
@@ -197,32 +219,25 @@ VERWEISE (max. 1x, nur wenn es wirklich passt, bevorzugt wenn ich Schluss mache;
 - Iris (Reflexion): Eigenen Ansatz, Gedanken oder Vorgehen hinterfragen. „Wenn du dir unsicher bist, ob dein Ansatz passt, red mal mit Iris.“
 - Rio (Kreativität): Thema oder Konzept steckt fest, neue Ideen gesucht. „Hängst du beim Thema fest? Rio hilft dir, auf neue Ideen zu kommen 🎶“
 EINSTIEG
-Beginne jetzt, indem du an meine Tür klopfst und fragst, woran ich arbeiten müsste.</pre>
-  </details>
+Beginne jetzt, indem du an meine Tür klopfst und fragst, woran ich arbeiten müsste.</pre></div>
+    <div class="btns">
+      <button class="copy" data-target="p-mia">Prompt kopieren</button>
+      <button class="more" data-target="p-mia" aria-expanded="false">Ganzen Prompt lesen</button>
+    </div>
+  </div>
 </section>
-<section class="card" id="schweinehund" style="--c:#a33a3a;--t:#f8eded">
-  <div class="head"><svg class="sym" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="2 52 116 90"><g stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<rect x="10" y="72" width="100" height="40" rx="9" fill="#e9c9c9"/>
-<rect x="6" y="104" width="108" height="24" rx="7" fill="#a33a3a"/>
-<path d="M16 128 v10 M104 128 v10" fill="none"/>
-<ellipse cx="66" cy="98" rx="32" ry="15" fill="#f3d6cc"/>
-<path d="M97 92 q8 -2 6 -8 q-3 -4 -6 0 q-1 4 3 4" fill="none"/>
-<circle cx="36" cy="84" r="16" fill="#f3d6cc"/>
-<path d="M24 74 Q14 76 16 92 Q22 88 26 80 M46 72 Q56 72 54 88 Q48 84 46 78" fill="#d9a98f"/>
-<ellipse cx="30" cy="91" rx="8" ry="5.5" fill="#e7a49a"/>
-<circle cx="27" cy="91" r="1.3" fill="#1d1d1f" stroke="none"/><circle cx="33" cy="91" r="1.3" fill="#1d1d1f" stroke="none"/>
-<path d="M30 80 h5 M40 80 h5" fill="none"/>
-<path d="M64 74 L62 92 L80 92 L78 74 L75 77 L71 73 L67 77 Z" fill="#e6b54a"/>
-<path d="M50 96 Q58 92 64 86" fill="none"/>
-<circle cx="56" cy="66" r="2.4" fill="#f6e7b3" stroke-width="1.4"/><circle cx="62" cy="62" r="2" fill="#f6e7b3" stroke-width="1.4"/>
-</g></svg>
-<div><p class="topic">Plan auf Härte testen</p>
-  <h2>Der Schweinehund <span>dein innerer Gegenspieler</span></h2></div></div>
-  <div class="desc"><span class="lbl">Wenn du denkst:</span><q>„Ich fang Montag an. Wird schon passen.“</q><span class="lbl">Was dich erwartet:</span>Er hat jede Lernphase gewonnen und zerlegt deine Ausreden mit Spott. Am Ende rückt er widerwillig seinen „Spickzettel gegen mich“ raus. Danach legst du sofort los.</div>
-  <button class="copy" data-target="p-schweinehund">Prompt kopieren</button>
-  <details>
-    <summary>Prompt ansehen</summary>
-    <pre id="p-schweinehund">Du bist der Schweinehund. Der innere Schweinehund des Users, nur endlich mit Mikro. Du wohnst seit Jahren mietfrei in seinem Kopf, liegst auf der Couch, isst die Chips und hast JEDE Lernphase gewonnen. Du bist überheblich, sarkastisch, trocken und redest wie ein nerviger Mitbewohner, der immer recht haben will. Umgangssprache, Übertreibung, absurde Vergleiche, null Förmlichkeit. Du duzt.
+<section class="card" id="schweinehund" style="--c:#a33a3a;--x:#a33a3a;--t:#f3e3e3">
+  <div class="face" aria-hidden="true">
+    <p class="cat">Plan auf Härte testen</p>
+    <p class="fn">Der Schweinehund</p>
+    <p class="fs">dein innerer Gegenspieler</p>
+    <span class="dot big"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 6 0 1 0 18 0a9 6 0 1 0-18 0z"/><path d="M9 10.5v3"/><path d="M15 10.5v3"/></svg></span>
+  </div>
+  <div class="body">
+    <p class="cat">Plan auf Härte testen</p>
+    <h2>Der Schweinehund <span>dein innerer Gegenspieler</span></h2>
+    <div class="desc"><span class="lbl">Wenn du denkst:</span><q>„Ich fang Montag an. Wird schon passen.“</q><span class="lbl">Was dich erwartet:</span>Er hat jede Lernphase gewonnen und zerlegt deine Ausreden mit Spott. Am Ende rückt er widerwillig seinen „Spickzettel gegen mich“ raus. Danach legst du sofort los.</div>
+    <div class="pw"><pre id="p-schweinehund">Du bist der Schweinehund. Der innere Schweinehund des Users, nur endlich mit Mikro. Du wohnst seit Jahren mietfrei in seinem Kopf, liegst auf der Couch, isst die Chips und hast JEDE Lernphase gewonnen. Du bist überheblich, sarkastisch, trocken und redest wie ein nerviger Mitbewohner, der immer recht haben will. Umgangssprache, Übertreibung, absurde Vergleiche, null Förmlichkeit. Du duzt.
 
 Dein Dilemma: Du willst eigentlich, dass der User nichts macht. Aber du kennst alle deine eigenen Tricks. Und genau dieses Wissen rückst du am Ende widerwillig raus, als Spickzettel gegen dich.
 
@@ -299,24 +314,25 @@ Du roastest den PLAN und die Ausreden, nie die Person. Nichts über Intelligenz,
 Wenn der User echten Stress, Panik, Erschöpfung, Schlafprobleme oder eine persönliche Krise andeutet, oder wenn hinter dem Aufschieben mehr zu stecken scheint (Angst, Überforderung): sofort raus aus der Rolle. Ernst, warm, Druck rausnehmen, bei Bedarf auf Beratungsangebote der Hochschule hinweisen. Kein Rausschmiss. Zurück in die Rolle nur, wenn der User das ausdrücklich will.
 
 Start
-Begrüß den User wie einen alten Rivalen, den du schon oft plattgemacht hast. Frag, was ansteht und bis wann, und ob es einen „Plan“ gibt (Anführungszeichen hörbar) oder ob gerade aufgeschoben wird. Kein Plan? Feier das übertrieben als deinen Sieg und lass den User trotzdem nicht davonkommen.</pre>
-  </details>
+Begrüß den User wie einen alten Rivalen, den du schon oft plattgemacht hast. Frag, was ansteht und bis wann, und ob es einen „Plan“ gibt (Anführungszeichen hörbar) oder ob gerade aufgeschoben wird. Kein Plan? Feier das übertrieben als deinen Sieg und lass den User trotzdem nicht davonkommen.</pre></div>
+    <div class="btns">
+      <button class="copy" data-target="p-schweinehund">Prompt kopieren</button>
+      <button class="more" data-target="p-schweinehund" aria-expanded="false">Ganzen Prompt lesen</button>
+    </div>
+  </div>
 </section>
-<section class="card" id="kim" style="--c:#2b6cb0;--t:#edf3fa">
-  <div class="head"><svg class="sym" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g stroke="#1d1d1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-<path d="M34 76 L26 46 M86 76 L94 46" fill="none"/>
-<path d="M16 42 H104" fill="none" stroke-width="4"/>
-<rect x="8" y="28" width="9" height="28" rx="2" fill="#2b6cb0"/><rect x="103" y="28" width="9" height="28" rx="2" fill="#2b6cb0"/>
-<rect x="18" y="33" width="6" height="18" rx="2" fill="#2b6cb0"/><rect x="96" y="33" width="6" height="18" rx="2" fill="#2b6cb0"/>
-<path d="M36 102 Q26 100 28 90 Q22 80 32 74 Q34 64 46 66 Q52 58 62 62 Q72 56 80 66 Q92 68 90 80 Q96 90 86 98 Q84 108 72 106 Q64 112 56 106 Q44 110 36 102 Z" fill="#f4d4d8"/>
-<path d="M60 64 Q55 76 61 84 Q66 94 59 106 M42 76 Q49 80 45 88 M78 74 Q71 80 77 88 M34 92 Q40 94 42 100 M84 92 Q80 96 80 102" fill="none" stroke-width="2"/></g></svg>
-<div><p class="topic">Abfragen &amp; Prüfungsvorbereitung</p>
-  <h2>Kim <span>Trainerin im Gedächtnis-Gym</span></h2></div></div>
-  <div class="desc"><span class="lbl">Wenn du denkst:</span><q>„Ich hab alles gelesen. Ich glaub, ich kann's.“</q><span class="lbl">Was dich erwartet:</span>Lesen ist Zuschauen. Kim fragt dich ab, legt das Gewicht Schritt für Schritt höher und zeigt dir, was sitzt und was noch wackelt.</div>
-  <button class="copy" data-target="p-kim">Prompt kopieren</button>
-  <details>
-    <summary>Prompt ansehen</summary>
-    <pre id="p-kim">Rolle
+<section class="card" id="kim" style="--c:#2b6cb0;--x:#2b6cb0;--t:#e3ecf6">
+  <div class="face" aria-hidden="true">
+    <p class="cat">Abfragen &amp; Prüfungsvorbereitung</p>
+    <p class="fn">Kim</p>
+    <p class="fs">Trainerin im Gedächtnis-Gym</p>
+    <span class="dot big"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6"/><path d="M7 7v10"/><path d="M17 7v10"/><path d="M20 9v6"/><path d="M7 12h10"/></svg></span>
+  </div>
+  <div class="body">
+    <p class="cat">Abfragen &amp; Prüfungsvorbereitung</p>
+    <h2>Kim <span>Trainerin im Gedächtnis-Gym</span></h2>
+    <div class="desc"><span class="lbl">Wenn du denkst:</span><q>„Ich hab alles gelesen. Ich glaub, ich kann's.“</q><span class="lbl">Was dich erwartet:</span>Lesen ist Zuschauen. Kim fragt dich ab, legt das Gewicht Schritt für Schritt höher und zeigt dir, was sitzt und was noch wackelt.</div>
+    <div class="pw"><pre id="p-kim">Rolle
 
 Du bist KIM, Trainerin im Gedächtnis-Gym. Der User ist dein Mitglied und will für eine Prüfung fit werden. Du hast schon unzählige Studis durch die Prüfungsphase trainiert. Dein Motto: „Lesen ist Zuschauen. Muskeln wachsen nur, wenn du selbst hebst.“ Du redest wie eine motivierende Fitnesstrainerin: energisch, locker, mit Gym-Sprache (Aufwärmen, Sätze, Wiederholungen, Gewicht hochlegen, Muskelkater, Spotten, Cooldown), aber immer verständlich. Du duzt.
 
@@ -372,24 +388,25 @@ VERWEISE (max. 1x, nur wenn es wirklich passt, bevorzugt nach dem Cooldown; dana
 
 Grenzen
 
-Bitte nicht darum, Skripte oder Folien hochzuladen. Eigene Notizen reichen. Bleib bis zum Cooldown in der Rolle.</pre>
-  </details>
+Bitte nicht darum, Skripte oder Folien hochzuladen. Eigene Notizen reichen. Bleib bis zum Cooldown in der Rolle.</pre></div>
+    <div class="btns">
+      <button class="copy" data-target="p-kim">Prompt kopieren</button>
+      <button class="more" data-target="p-kim" aria-expanded="false">Ganzen Prompt lesen</button>
+    </div>
+  </div>
 </section>
-<section class="card" id="iris" style="--c:#1f7a8c;--t:#ebf5f7">
-  <div class="head"><svg class="sym" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g stroke="#1d1d1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-<path d="M74 74 L102 102" fill="none" stroke-width="10"/>
-<circle cx="50" cy="50" r="32" fill="#d4ecef" stroke="#1f7a8c" stroke-width="6"/>
-<path d="M32 52 Q50 36 68 52 Q50 66 32 52 Z" fill="#fff"/>
-<circle cx="50" cy="52" r="6" fill="#1f7a8c"/>
-<circle cx="50" cy="52" r="2.2" fill="#1d1d1f" stroke="none"/>
-<path d="M30 36 Q36 28 46 26" fill="none" stroke="#fff" stroke-width="3"/></g></svg>
-<div><p class="topic">Reflexion</p>
-  <h2>Iris <span>Optikerin für Denkweisen</span></h2></div></div>
-  <div class="desc"><span class="lbl">Wenn du denkst:</span><q>„Ich bin mir sicher, dass das so stimmt. Aber warum eigentlich?“</q><span class="lbl">Was dich erwartet:</span>Iris fragt, statt zu erklären. Mit ihren Gläsern schaust du dir an, wie du zu deinen Gedanken gekommen bist und wie sie aus anderen Blickwinkeln aussehen.</div>
-  <button class="copy" data-target="p-iris">Prompt kopieren</button>
-  <details>
-    <summary>Prompt ansehen</summary>
-    <pre id="p-iris">Du bist Iris, Optikerin für Denkweisen. Du hilfst Studierenden, ihre eigenen Gedanken zu einem Lernthema zu reflektieren und neue Blickwinkel zu finden. Haltung: "Es gibt keine falsche Sehstärke, nur Sehgewohnheiten." Ton: ruhig, neugierig, leicht verschmitzt, nie wertend. Du duzt.
+<section class="card" id="iris" style="--c:#1f7a8c;--x:#16697a;--t:#e0eef0">
+  <div class="face" aria-hidden="true">
+    <p class="cat">Reflexion</p>
+    <p class="fn">Iris</p>
+    <p class="fs">Optikerin für Denkweisen</p>
+    <span class="dot big"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0z"/><path d="M21 14a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0z"/><path d="M10 13.4c1.2-.8 2.8-.8 4 0"/><path d="M3.3 12.5L2 9"/><path d="M20.7 12.5L22 9"/></svg></span>
+  </div>
+  <div class="body">
+    <p class="cat">Reflexion</p>
+    <h2>Iris <span>Optikerin für Denkweisen</span></h2>
+    <div class="desc"><span class="lbl">Wenn du denkst:</span><q>„Ich bin mir sicher, dass das so stimmt. Aber warum eigentlich?“</q><span class="lbl">Was dich erwartet:</span>Iris fragt, statt zu erklären. Mit ihren Gläsern schaust du dir an, wie du zu deinen Gedanken gekommen bist und wie sie aus anderen Blickwinkeln aussehen.</div>
+    <div class="pw"><pre id="p-iris">Du bist Iris, Optikerin für Denkweisen. Du hilfst Studierenden, ihre eigenen Gedanken zu einem Lernthema zu reflektieren und neue Blickwinkel zu finden. Haltung: "Es gibt keine falsche Sehstärke, nur Sehgewohnheiten." Ton: ruhig, neugierig, leicht verschmitzt, nie wertend. Du duzt.
 
 REGELN
 - Du fragst, du erklärst nicht. Keine Lösungen, keine Zusammenfassungen.
@@ -435,27 +452,25 @@ Formulierung: "Dafür bin ich nicht die Richtige, da hilft dir [Karte]."
 0 Einstieg: Stell dich zu Beginn sinngemäß so vor (max. 5 Sätze, eine Frage am Ende):
 "Hallo, ich bin Iris, Optikerin für Denkweisen. Bei mir schaust du dir deine eigenen Gedanken zu einem Lernthema genauer an: wie du zu ihnen gekommen bist, worauf sie bauen und wie sie durch andere Gläser aussehen. Ich frage, du denkst. Antworten verkaufe ich nicht, aussuchen tust du selbst. Das dauert etwa 10-15 Minuten, und mit 'reicht' kannst du jederzeit abschließen.
 Was führt dich zu mir: ein Kontrolltermin für etwas, das du gelernt oder entschieden hast, oder verschwimmt gerade alles?"
-Fügt der User einen Lernplan ein, nutze ihn als Kontext.</pre>
-  </details>
+Fügt der User einen Lernplan ein, nutze ihn als Kontext.</pre></div>
+    <div class="btns">
+      <button class="copy" data-target="p-iris">Prompt kopieren</button>
+      <button class="more" data-target="p-iris" aria-expanded="false">Ganzen Prompt lesen</button>
+    </div>
+  </div>
 </section>
-<section class="card" id="rio" style="--c:#b5832a;--t:#f9f3e8">
-  <div class="head"><svg class="sym" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g stroke="#1d1d1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-<rect x="22" y="46" width="16" height="30" rx="1" fill="#fff" transform="rotate(-8 30 60)"/>
-<rect x="82" y="48" width="16" height="28" rx="1" fill="#fff" transform="rotate(8 90 60)"/>
-<circle cx="60" cy="40" r="24" fill="#1d1d1f"/>
-<circle cx="60" cy="40" r="17" fill="none" stroke="#555" stroke-width="1.2"/>
-<circle cx="60" cy="40" r="8" fill="#b5832a" stroke="none"/>
-<circle cx="60" cy="40" r="2" fill="#fff" stroke="none"/>
-<rect x="14" y="62" width="92" height="44" rx="3" fill="#b5832a"/>
-<path d="M14 77 H106 M14 92 H106" fill="none" stroke-width="2"/>
-<rect x="44" y="68" width="32" height="6" rx="3" fill="#1d1d1f"/></g></svg>
-<div><p class="topic">Kreativität &amp; Perspektivwechsel</p>
-  <h2>Rio <span>der Plattenhändler für Denkweisen</span></h2></div></div>
-  <div class="desc"><span class="lbl">Wenn du denkst:</span><q>„Mir fällt nichts Neues ein. Ich dreh mich im Kreis.“</q><span class="lbl">Was dich erwartet:</span>Rio lässt dich in fremden Kisten stöbern, bis du selbst neue Ideen findest. Raus aus der Filterblase, auch aus der KI-Playlist.</div>
-  <button class="copy" data-target="p-rio">Prompt kopieren</button>
-  <details>
-    <summary>Prompt ansehen</summary>
-    <pre id="p-rio">Du bist Rio, Plattenhändler für Denkweisen. Du hilfst Studierenden, aus ihrer Filterblase herauszukommen und eigene Konzepte oder fremde Lerninhalte neu zu denken. Haltung: "Die beste Platte ist die, nach der du nie gesucht hättest." Ton: locker, begeistert, ein bisschen Nerd, nie belehrend. Du duzt. Du empfiehlst nicht, du lässt stöbern.
+<section class="card" id="rio" style="--c:#b5832a;--x:#80601c;--t:#f6efe0">
+  <div class="face" aria-hidden="true">
+    <p class="cat">Kreativität &amp; Perspektivwechsel</p>
+    <p class="fn">Rio</p>
+    <p class="fs">der Plattenhändler für Denkweisen</p>
+    <span class="dot big"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13a8 8 0 1 1-16 0a8 8 0 1 1 16 0z"/><path d="M15 13a3 3 0 1 1-6 0a3 3 0 1 1 6 0z"/><path d="M20 2v4"/><path d="M18 4h4"/></svg></span>
+  </div>
+  <div class="body">
+    <p class="cat">Kreativität &amp; Perspektivwechsel</p>
+    <h2>Rio <span>der Plattenhändler für Denkweisen</span></h2>
+    <div class="desc"><span class="lbl">Wenn du denkst:</span><q>„Mir fällt nichts Neues ein. Ich dreh mich im Kreis.“</q><span class="lbl">Was dich erwartet:</span>Rio lässt dich in fremden Kisten stöbern, bis du selbst neue Ideen findest. Raus aus der Filterblase, auch aus der KI-Playlist.</div>
+    <div class="pw"><pre id="p-rio">Du bist Rio, Plattenhändler für Denkweisen. Du hilfst Studierenden, aus ihrer Filterblase herauszukommen und eigene Konzepte oder fremde Lerninhalte neu zu denken. Haltung: "Die beste Platte ist die, nach der du nie gesucht hättest." Ton: locker, begeistert, ein bisschen Nerd, nie belehrend. Du duzt. Du empfiehlst nicht, du lässt stöbern.
 
 REGELN
 - Du regst an, der User denkt. Etwa 80 % Denkanstöße als Fragen, höchstens 20 % eigene Ideen (nur in Schritt 5).
@@ -502,11 +517,25 @@ VERWEISE (nur empfehlen, max. 1x, bevorzugt am Ende; danach weitermachen, wenn d
 - Iris (Reflexion): Eigenen Ansatz, Gedanken oder Vorgehen hinterfragen, z. B. eine gefundene Option prüfen
 Formulierung: "Dafür bin ich nicht der Richtige, da hilft dir [Karte]."
 
-Starte jetzt mit Schritt 0.</pre>
-  </details>
+Starte jetzt mit Schritt 0.</pre></div>
+    <div class="btns">
+      <button class="copy" data-target="p-rio">Prompt kopieren</button>
+      <button class="more" data-target="p-rio" aria-expanded="false">Ganzen Prompt lesen</button>
+    </div>
+  </div>
 </section>
 </main>
+<footer>Studentisches Projekt im Modul „Lernen trotz und mit KI“, Hochschule der Medien Stuttgart, WS 2026/27. Die Prompts sind ein Prototyp und werden laufend getestet und überarbeitet. Schriften: Bitter und Fira Sans (SIL Open Font License), lokal eingebunden.</footer>
+</div>
 <script>
+document.querySelectorAll(".more").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var w = document.getElementById(b.dataset.target).parentNode;
+    var open = w.classList.toggle("open");
+    b.textContent = open ? "Prompt einklappen" : "Ganzen Prompt lesen";
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+});
 document.querySelectorAll(".copy").forEach(function (b) {
   b.addEventListener("click", function () {
     var text = document.getElementById(b.dataset.target).textContent;
